@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create your profile — FindWithLexRa</title>
+  <meta name="description" content="Build your premium professional identity on FindWithLexRa in three steps.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="create-profile" data-base="">
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="container" style="max-width:46rem;padding-bottom:5rem">
+      <div class="section-head" style="margin-bottom:1.5rem">
+        <p class="tiny uppercase" style="color:var(--accent);margin-bottom:.5rem">Join the network</p>
+        <h1 class="section-title">Create your profile</h1>
+        <p class="section-sub">Build your premium professional identity in minutes.</p>
+      </div>
+
+      <div class="auth-box" id="profileWizard">
+        <div class="wizard-steps" aria-hidden="true">
+          <span class="wizard-dot active"></span>
+          <span class="wizard-dot"></span>
+          <span class="wizard-dot"></span>
+        </div>
+
+        <form id="wizardForm" novalidate>
+          <div class="form-error"></div>
+
+          <!-- STEP 1 -->
+          <section class="wizard-panel active" data-step="1">
+            <div class="form-grid">
+              <label class="field">
+                <span class="label">Full name *</span>
+                <input class="input" name="name" placeholder="e.g. Ankur Kumar" required>
+              </label>
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">Category *</span>
+                  <select class="select" name="category" id="profileCategory" required>
+                    <option value="">Select category</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span class="label">Subcategory / Role</span>
+                  <input class="input" name="subcategory" placeholder="e.g. Electrician">
+                </label>
+              </div>
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">Phone number</span>
+                  <input class="input" type="tel" name="phone" placeholder="+91 …">
+                </label>
+                <label class="field">
+                  <span class="label">WhatsApp number</span>
+                  <input class="input" type="tel" name="whatsapp" placeholder="+91 …">
+                </label>
+              </div>
+              <label class="field">
+                <span class="label">Years of experience</span>
+                <input class="input" type="number" name="experience" min="0" max="60" placeholder="0">
+              </label>
+              <div class="field">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span class="label" style="margin:0">About / Bio</span>
+                  <button type="button" class="btn-text tiny" id="draftBio"><span data-icon="sparkles"></span> Draft with AI</button>
+                </div>
+                <textarea class="textarea" name="bio" rows="4" placeholder="Tell clients what you do best…"></textarea>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="wizard-panel" data-step="2">
+            <div class="form-grid">
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">City *</span>
+                  <input class="input" name="city" placeholder="e.g. Basti" required>
+                </label>
+                <label class="field">
+                  <span class="label">Area</span>
+                  <input class="input" name="area" placeholder="e.g. Block saltauwa">
+                </label>
+              </div>
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">Pincode</span>
+                  <input class="input" name="pincode" inputmode="numeric" placeholder="272190">
+                </label>
+                <label class="field">
+                  <span class="label">Price range</span>
+                  <input class="input" name="price_range" placeholder="e.g. 500-1000">
+                </label>
+              </div>
+              <div class="field">
+                <span class="label">Service areas</span>
+                <div class="tag-input-row">
+                  <input class="input" data-tag-input="service_areas" placeholder="Add an area and press Enter">
+                  <button type="button" class="btn btn-ghost" data-tag-add="service_areas">Add</button>
+                </div>
+                <div class="tag-list" data-tag-list="service_areas"></div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">Working hours</span>
+                  <input class="input" name="working_hours" value="Mon–Sat, 9 AM – 7 PM">
+                </label>
+                <label class="field">
+                  <span class="label">Availability</span>
+                  <select class="select" name="availability">
+                    <option value="accepting_enquiries">Accepting enquiries</option>
+                    <option value="available_now">Available now</option>
+                    <option value="available_today">Available today</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="wizard-panel" data-step="3">
+            <div class="form-grid">
+              <div class="form-grid form-grid-2">
+                <label class="field">
+                  <span class="label">Profile photo</span>
+                  <input class="input" type="file" accept="image/*" data-photo="photo">
+                  <img id="photoPreview" alt="" style="display:none;width:5rem;height:5rem;object-fit:cover;border-radius:.75rem;margin-top:.5rem">
+                </label>
+                <label class="field">
+                  <span class="label">Cover image</span>
+                  <input class="input" type="file" accept="image/*" data-photo="cover">
+                  <img id="coverPreview" alt="" style="display:none;width:100%;height:5rem;object-fit:cover;border-radius:.75rem;margin-top:.5rem">
+                </label>
+              </div>
+              <div class="field">
+                <span class="label">Skills</span>
+                <div class="tag-input-row">
+                  <input class="input" data-tag-input="skills" placeholder="Add a skill and press Enter">
+                  <button type="button" class="btn btn-ghost" data-tag-add="skills">Add</button>
+                </div>
+                <div class="tag-list" data-tag-list="skills"></div>
+              </div>
+              <div class="field">
+                <span class="label">Qualifications</span>
+                <div class="tag-input-row">
+                  <input class="input" data-tag-input="qualifications" placeholder="e.g. B.Pharm">
+                  <button type="button" class="btn btn-ghost" data-tag-add="qualifications">Add</button>
+                </div>
+                <div class="tag-list" data-tag-list="qualifications"></div>
+              </div>
+              <div class="field">
+                <span class="label">Certifications</span>
+                <div class="tag-input-row">
+                  <input class="input" data-tag-input="certifications" placeholder="Add a certification">
+                  <button type="button" class="btn btn-ghost" data-tag-add="certifications">Add</button>
+                </div>
+                <div class="tag-list" data-tag-list="certifications"></div>
+              </div>
+              <p class="form-note">
+                Profiles start at Level 1 (Basic). Identity, qualification and business checks raise your trust score.
+              </p>
+            </div>
+          </section>
+
+          <div class="wizard-nav">
+            <button type="button" class="btn btn-ghost" id="wizardBack" disabled>Back</button>
+            <button type="button" class="btn btn-primary" id="wizardNext">Continue</button>
+          </div>
+        </form>
+
+        <div class="modal-success" id="wizardDone" style="display:none">
+          <span data-icon="circle-check"></span>
+          <h4>Profile preview ready</h4>
+          <p>This static copy doesn’t save profiles — connect the backend to publish.</p>
+          <a class="btn btn-primary mt-2" href="discover.html">Browse professionals</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

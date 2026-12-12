@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover professionals — FindWithLexRa</title>
+  <meta name="description" content="Browse verified professionals near you — filter by category, availability, distance and trust.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="discover" data-base="">
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="container" style="padding-bottom:4rem">
+      <div class="flex items-center justify-between wrap gap-2 mb-2">
+        <div>
+          <h1 class="section-title" style="font-size:2rem">Discover</h1>
+          <p class="section-sub" style="margin-top:.25rem">Verified professionals near you</p>
+        </div>
+        <a class="btn-text" href="INDEX.HTML" style="display:inline-flex;align-items:center;gap:.35rem">
+          <span data-icon="arrow-left" data-icon-class="h-4 w-4"></span> Home
+        </a>
+      </div>
+
+      <div class="search-bar glass-strong search-compact">
+        <span data-icon="search" style="display:inline-flex"></span>
+        <input id="discoverSearch" type="text" autocomplete="off"
+          placeholder="Search professionals, services…" aria-label="Search professionals">
+        <button class="icon-btn" id="discoverVoice" title="Voice search" aria-label="Voice search">
+          <span data-icon="mic"></span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="discoverFind">
+          <span data-icon="sparkles"></span><span class="label-text">Find</span>
+        </button>
+      </div>
+
+      <div id="understoodSlot"></div>
+
+      <div class="filter-row">
+        <span class="sliders"><span data-icon="sliders"></span></span>
+        <select class="select" id="filterCategory" aria-label="Category"></select>
+        <select class="select" id="filterAvailability" aria-label="Availability">
+          <option value="">Any availability</option>
+          <option value="available_now">Available now</option>
+          <option value="available_today">Available today</option>
+          <option value="accepting_enquiries">Accepting enquiries</option>
+        </select>
+        <select class="select" id="filterSort" aria-label="Sort by">
+          <option value="rating">Top rated</option>
+          <option value="distance">Nearest</option>
+          <option value="trust">Trust score</option>
+          <option value="experience">Most experienced</option>
+        </select>
+        <select class="select" id="filterRadius" aria-label="Distance">
+          <option value="50">Within 50 mi</option>
+          <option value="1">Within 1 mi</option>
+          <option value="3">Within 3 mi</option>
+          <option value="5">Within 5 mi</option>
+          <option value="10" selected>Within 10 mi</option>
+        </select>
+        <span class="filter-loc"><span data-icon="map-pin"></span> Basti, UP</span>
+      </div>
+
+      <div class="selection-bar glass-strong" id="selectionBar" style="display:none">
+        <span class="small"><strong id="selectionCount">0</strong> selected for enquiry</span>
+        <div class="flex items-center gap-1">
+          <button class="btn-text tiny" id="clearSelection">Clear</button>
+          <button class="btn btn-primary btn-sm" id="sendEnquiry">
+            <span data-icon="sparkles"></span> Send enquiry
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mt-3" style="margin-bottom:1rem">
+        <p class="result-count" id="resultCount">Searching…</p>
+      </div>
+
+      <div class="pro-grid" id="discoverGrid" aria-live="polite"></div>
+
+      <div class="empty-state glass" id="emptyState" style="display:none">
+        <p>No professionals match your filters.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/discover.js"></script>
+</body>
+</html>
