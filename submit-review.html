@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit a review — FindWithLexRa</title>
+  <meta name="description" content="Share your experience with a professional on FindWithLexRa.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="submit-review" data-base="">
+  <div id="site-header"></div>
+
+  <main class="page-top">
+    <div class="container" style="max-width:40rem;padding-bottom:5rem">
+      <div class="section-head" style="margin-bottom:1.5rem">
+        <p class="tiny uppercase" style="color:var(--accent);margin-bottom:.5rem">Trust grows with feedback</p>
+        <h1 class="section-title">Submit a review</h1>
+        <p class="section-sub">Share your experience — genuine reviews power the trust score.</p>
+      </div>
+
+      <div class="auth-box">
+        <form class="form-grid" id="reviewForm" novalidate>
+          <div class="form-error"></div>
+
+          <label class="field">
+            <span class="label">Professional *</span>
+            <select class="select" name="professional" id="reviewProfessional" required>
+              <option value="">Select a professional</option>
+            </select>
+          </label>
+
+          <div class="field">
+            <span class="label">Your rating *</span>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating">
+              <button type="button" data-star="1" aria-label="1 star">★</button>
+              <button type="button" data-star="2" aria-label="2 stars">★</button>
+              <button type="button" data-star="3" aria-label="3 stars">★</button>
+              <button type="button" data-star="4" aria-label="4 stars">★</button>
+              <button type="button" data-star="5" aria-label="5 stars">★</button>
+            </div>
+            <input type="hidden" name="rating" value="0">
+          </div>
+
+          <label class="field">
+            <span class="label">Review title</span>
+            <input class="input" name="title" placeholder="e.g. Reliable and on time">
+          </label>
+
+          <label class="field">
+            <span class="label">Your review *</span>
+            <textarea class="textarea" name="body" rows="5" placeholder="What went well? What could be better?" required></textarea>
+          </label>
+
+          <button class="btn btn-primary btn-block" type="submit">Submit review</button>
+          <p class="form-note">Reviews are stored by the FindWithLexRa backend — this static copy demonstrates the form only.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

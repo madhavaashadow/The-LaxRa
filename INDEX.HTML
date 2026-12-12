@@ -1,536 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>THE LEXRA — Transforming Spaces. Elevating Living.</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
-        
-        :root {
-            --gold: #d4af37;
-            --dark: #0a0a0a;
-            --accent: #c5a26b;
-        }
-        
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background: var(--dark);
-            color: #eee;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        /* CINEMATIC LOGO OPENING */
-        #logo-intro {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, #1f1f1f 30%, #000 90%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 20000;
-            transition: opacity 2s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        .logo-wrapper {
-            position: relative;
-            text-align: center;
-        }
-        
-        .lexra-main {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3.5rem, 8vw, 7rem);
-            font-weight: 700;
-            letter-spacing: 0.8em;
-            color: transparent;
-            background: linear-gradient(90deg, #fff, var(--gold), #fff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            position: relative;
-            animation: logoReveal 3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-            text-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
-        }
-        
-        .lexra-main::after {
-            content: '';
-            position: absolute;
-            inset: -80px;
-            border: 2px solid rgba(212, 175, 55, 0.4);
-            border-radius: 50%;
-            animation: ringExpand 4s ease forwards;
-            opacity: 0;
-        }
-        
-        @keyframes logoReveal {
-            0% { opacity: 0; transform: scale(0.4) translateY(80px); filter: blur(8px); }
-            40% { opacity: 1; transform: scale(1.08); }
-            70% { transform: scale(0.98); }
-            100% { transform: scale(1); filter: blur(0); }
-        }
-        
-        @keyframes ringExpand {
-            to { transform: scale(2.2); opacity: 0; }
-        }
-        
-        .intro-tag {
-            margin-top: 2rem;
-            font-size: 1.35rem;
-            letter-spacing: 6px;
-            color: #aaa;
-            opacity: 0;
-            animation: fadeTag 1.8s 1.6s forwards;
-        }
-        
-        @keyframes fadeTag { to { opacity: 0.9; } }
-        
-        /* NAVIGATION */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 10000;
-            padding: 1.8rem 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            background: rgba(10,10,10,0.7);
-            backdrop-filter: blur(24px);
-        }
-        
-        nav.scrolled {
-            padding: 1rem 6%;
-            background: rgba(10,10,10,0.95);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        }
-        
-        .nav-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--gold);
-            text-decoration: none;
-            letter-spacing: 3px;
-            transition: all 0.4s;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2.8rem;
-            list-style: none;
-        }
-        
-        .nav-links a {
-            color: #ddd;
-            text-decoration: none;
-            font-weight: 500;
-            position: relative;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1.5px;
-            bottom: -4px;
-            left: 0;
-            background: var(--gold);
-            transition: width 0.4s ease;
-        }
-        
-        .nav-links a:hover:after { width: 100%; }
-        
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .action-btn {
-            padding: 12px 28px;
-            border: 1px solid var(--gold);
-            background: transparent;
-            color: white;
-            border-radius: 4px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        .action-btn:hover {
-            background: var(--gold);
-            color: #111;
-            transform: translateY(-3px);
-        }
-        
-        /* HERO */
-        .hero {
-            height: 100vh;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            overflow: hidden;
-        }
-        
-        .hero-video-bg {
-            position: absolute;
-            inset: 0;
-            object-fit: cover;
-            width: 100%;
-            height: 100%;
-            filter: brightness(0.55) contrast(1.1);
-            z-index: 1;
-        }
-        
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(10,10,10,0.85));
-            z-index: 2;
-        }
-        
-        .hero-content {
-            position: relative;
-            z-index: 3;
-            max-width: 1100px;
-            padding: 0 20px;
-        }
-        
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: clamp(3.2rem, 7vw, 6rem);
-            line-height: 1.05;
-            margin-bottom: 1.2rem;
-            animation: heroText 2s ease forwards;
-        }
-        
-        .hero-content p {
-            font-size: 1.5rem;
-            max-width: 620px;
-            margin: 0 auto 3rem;
-            opacity: 0.9;
-        }
-        
-        /* Buttons */
-        .cta-group {
-            display: flex;
-            gap: 1.5rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
-        .cta-group a {
-            padding: 18px 48px;
-            font-size: 1.15rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-        
-        .cta-primary {
-            background: var(--gold);
-            color: #111;
-        }
-        
-        .cta-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(212,175,55,0.3);
-        }
-        
-        /* Sections */
-        section {
-            padding: 140px 6% 100px;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 5rem;
-        }
-        
-        .section-header h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.2rem;
-            margin-bottom: 1rem;
-        }
-        
-        /* Services */
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-            gap: 2.5rem;
-        }
-        
-        .service-card {
-            background: rgba(30,30,30,0.6);
-            border: 1px solid rgba(212,175,55,0.15);
-            padding: 3.5rem 2.5rem;
-            text-align: center;
-            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            backdrop-filter: blur(12px);
-        }
-        
-        .service-card:hover {
-            border-color: var(--gold);
-            transform: translateY(-25px);
-            box-shadow: 0 40px 80px rgba(0,0,0,0.5);
-        }
-        
-        .service-card i {
-            font-size: 3.2rem;
-            color: var(--gold);
-            margin-bottom: 1.8rem;
-        }
-        
-        /* Projects & Gallery - Interactive */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-            gap: 1.5rem;
-        }
-        
-        .project-item {
-            position: relative;
-            height: 520px;
-            overflow: hidden;
-            border-radius: 6px;
-        }
-        
-        .project-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
-        }
-        
-        .project-item:hover img {
-            transform: scale(1.1);
-        }
-        
-        .project-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.85), transparent 40%);
-            display: flex;
-            align-items: flex-end;
-            padding: 2.5rem;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-        
-        .project-item:hover .project-overlay {
-            opacity: 1;
-        }
-        
-        /* Floating Actions */
-        .floating-actions {
-            position: fixed;
-            bottom: 45px;
-            right: 45px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            z-index: 9999;
-        }
-        
-        .fab {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
-            transition: all 0.4s;
-            text-decoration: none;
-        }
-        
-        .fab:hover {
-            transform: scale(1.12) rotate(8deg);
-        }
-        
-        /* Search Modal */
-        #search-modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.92);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 15000;
-        }
-        
-        .search-box {
-            width: 620px;
-            background: #111;
-            padding: 3rem;
-            border: 1px solid var(--gold);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FindWithLexRa — Whatever you need. Wherever you are.</title>
+  <meta name="description" content="Describe your need in your own words — English, Hindi, or Hinglish. FindWithLexRa matches verified professionals near you and explains every recommendation.">
+  <link rel="icon" type="image/jpeg" href="assets/img/logo.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body data-page="home" data-base="">
+  <div id="site-header"></div>
 
-    <!-- CINEMATIC LOGO OPENING -->
-    <div id="logo-intro">
-        <div class="logo-wrapper">
-            <div class="lexra-main">THE LEXRA</div>
-            <div class="intro-tag">EST. BY AMS DADDY</div>
-        </div>
-    </div>
-
-    <!-- NAV -->
-    <nav id="main-nav">
-        <a href="#" class="nav-logo">THE LEXRA</a>
-        
-        <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#about">About Us</a></li>
-        </ul>
-        
-        <div class="nav-actions">
-            <button onclick="toggleSearch()" class="action-btn">Search</button>
-            <a href="https://wa.me/919876543210" target="_blank" class="action-btn">WhatsApp</a>
-            <a href="tel:+919876543210" class="action-btn">Call Now</a>
-        </div>
-    </nav>
-
+  <main>
     <!-- HERO -->
-    <section class="hero" id="home">
-        <!-- Replace with real high-end video if available -->
-        <img src="https://picsum.photos/id/1015/2000/1200" alt="Luxury marble interior" class="hero-video-bg">
-        <div class="hero-overlay"></div>
-        
-        <div class="hero-content">
-            <h1>THE LEXRA<br>TRANSFORMING SPACES.<br><span style="color:var(--gold)">ELEVATING LIVING.</span></h1>
-            <p>Ultra-premium tiles, marble &amp; bespoke interior transformations.</p>
-            
-            <div class="cta-group">
-                <a href="#quote-form" class="cta-primary">Get Free Quote</a>
-                <a href="#" onclick="bookSiteVisit()" class="cta-primary" style="background:transparent; border:2px solid #d4af37; color:white;">Book Site Visit</a>
-                <a href="https://wa.me/919876543210" target="_blank" class="cta-primary" style="background:transparent; border:2px solid #d4af37; color:white;">WhatsApp Now</a>
-            </div>
+    <section class="hero">
+      <div class="hero-blob hero-blob-1"></div>
+      <div class="hero-blob hero-blob-2"></div>
+      <div class="absolute grain" style="position:absolute;inset:0;opacity:.4"></div>
+
+      <div class="hero-inner" style="position:relative">
+        <div class="pill glass" style="margin-bottom:1.5rem">
+          <span data-icon="brain" data-icon-class="h-3.5 w-3.5 accent" style="color:var(--accent);display:inline-flex"></span>
+          <span>Powered by FindWithLexRa Intelligence Engine 5.0</span>
         </div>
+
+        <h1>
+          Whatever you need.<br>
+          <span class="text-gradient-emerald">Wherever you are.</span><br>
+          <span class="text-gradient-gold">Find the right professional.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Describe your need in your own words — English, Hindi, or Hinglish. Our AI understands,
+          matches verified professionals near you, and explains every recommendation.
+        </p>
+
+        <div class="search-wrap">
+          <div class="search-bar glass-strong">
+            <span data-icon="search" style="display:inline-flex"></span>
+            <input id="heroSearch" type="text" autocomplete="off"
+              placeholder="Describe what you need — in English or Hinglish…"
+              aria-label="Describe what you need">
+            <button class="icon-btn" id="voiceBtn" title="Voice search" aria-label="Voice search">
+              <span data-icon="mic"></span>
+            </button>
+            <button class="btn btn-primary" id="findBtn">
+              <span data-icon="sparkles"></span>
+              <span class="label-text" id="findLabel">Find</span>
+            </button>
+          </div>
+
+          <div class="chips-row" id="heroChips" style="margin-top:.75rem">
+            <span class="tiny muted" style="display:inline-flex;align-items:center;gap:.25rem;flex:0 0 auto">
+              <span data-icon="map-pin" data-icon-class="h-3 w-3"></span> Basti, UP
+            </span>
+            <span class="muted" style="opacity:.4">·</span>
+          </div>
+
+          <div id="understoodSlot"></div>
+        </div>
+
+        <div class="hero-features">
+          <span><span data-icon="shield-check" style="color:var(--primary-strong);display:inline-flex"></span> 5-level verification</span>
+          <span><span data-icon="sparkles" style="color:var(--accent);display:inline-flex"></span> AI match explanation</span>
+          <span><span data-icon="map-pin" style="color:var(--sky);display:inline-flex"></span> Hyperlocal discovery</span>
+          <span><span data-icon="zap" style="color:var(--accent);display:inline-flex"></span> Instant match mode</span>
+        </div>
+      </div>
     </section>
 
-    <!-- SERVICES -->
-    <section id="services">
-        <div class="section-header">
-            <h2>Signature Experiences</h2>
-            <p style="max-width:600px;margin:0 auto;color:#bbb;">Curated collections and services by AMS Daddy</p>
+    <!-- FEATURED -->
+    <section class="section container" id="featured">
+      <div class="flex items-center justify-between wrap gap-2 mb-3">
+        <div>
+          <h2 class="section-title" id="featuredTitle" style="font-size:1.9rem">Featured professionals</h2>
+          <p class="section-sub" id="featuredSub" style="margin-top:.25rem">Verified experts trusted by your community</p>
         </div>
-        
-        <div class="services">
-            <div class="service-card">
-                <i class="fas fa-gem"></i>
-                <h3>Exquisite Marble</h3>
-                <p>Italian Statuario, Indian Makrana &amp; rare exotic stones.</p>
-            </div>
-            <div class="service-card">
-                <i class="fas fa-th"></i>
-                <h3>Architectural Tiles</h3>
-                <p>Porcelain, terrazzo, hand-glazed &amp; 3D statement pieces.</p>
-            </div>
-            <div class="service-card">
-                <i class="fas fa-home"></i>
-                <h3>Full Space Transformation</h3>
-                <p>Concept to completion. Luxury interiors that define legacies.</p>
-            </div>
-        </div>
+        <a class="btn-text" href="discover.html" style="display:inline-flex;align-items:center;gap:.35rem">
+          View all <span data-icon="arrow-right" data-icon-class="h-4 w-4"></span>
+        </a>
+      </div>
+
+      <div class="pro-grid" id="featuredGrid" aria-live="polite"></div>
+
+      <div id="enquireTop" style="display:none;margin-top:2rem;text-align:center">
+        <button class="btn btn-primary" id="enquireTopBtn">
+          <span data-icon="sparkles"></span> <span id="enquireTopLabel">Enquire to top matches</span>
+        </button>
+      </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" style="background:#111;">
-        <div class="section-header">
-            <h2>Selected Masterpieces</h2>
-        </div>
-        <div class="projects-grid">
-            <div class="project-item">
-                <img src="https://picsum.photos/id/201/800/600" alt="Project 1">
-                <div class="project-overlay">
-                    <div>
-                        <h4>Penthouse Residence • Mumbai</h4>
-                        <p>Italian marble &amp; custom lighting</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Add more as needed -->
-        </div>
+    <!-- CATEGORIES -->
+    <section class="section container" id="categories">
+      <div class="section-head">
+        <h2 class="section-title">Explore by category</h2>
+        <p class="section-sub">From healthcare to home, legal to learning</p>
+      </div>
+      <div class="cat-grid" id="categoryGrid"></div>
     </section>
 
-    <!-- Floating UI -->
-    <div class="floating-actions">
-        <a href="#" onclick="toggleSearch()" class="fab" style="background:#222;color:#d4af37;">🔎</a>
-        <a href="https://wa.me/919876543210" target="_blank" class="fab" style="background:#25D366;color:white;">💬</a>
-        <a href="tel:+919876543210" class="fab" style="background:white;color:#111;">📞</a>
-        <a href="#quote-form" class="fab" style="background:var(--gold);color:#111;">✉️</a>
-    </div>
-
-    <!-- Search Modal -->
-    <div id="search-modal">
-        <div class="search-box">
-            <input type="text" id="search-input" placeholder="Search marble, tiles, projects..." style="width:100%;padding:18px;font-size:1.3rem;background:#222;border:none;color:white;">
-            <div style="margin-top:2rem;color:#888;">Popular: Italian Marble, Luxury Tiles, Penthouse Projects...</div>
-            <button onclick="toggleSearch()" style="margin-top:2rem;padding:12px 32px;">Close</button>
+    <!-- HOW IT WORKS -->
+    <section class="section container" id="how">
+      <div class="section-head">
+        <h2 class="section-title">From problem to professional</h2>
+        <p class="section-sub">A guided, intelligent journey — not a directory</p>
+      </div>
+      <div class="step-grid">
+        <div class="step-card glass reveal">
+          <div class="step-icon"><span data-icon="brain"></span></div>
+          <div class="step-no">Step 1</div>
+          <h3>AI understands</h3>
+          <p>Describe your need in any language. We extract category, urgency, location &amp; requirements.</p>
         </div>
-    </div>
+        <div class="step-card glass reveal">
+          <div class="step-icon"><span data-icon="shield-check"></span></div>
+          <div class="step-no">Step 2</div>
+          <h3>Verified matches</h3>
+          <p>Ranked by skill, distance, availability &amp; trust — with a clear explanation for every result.</p>
+        </div>
+        <div class="step-card glass reveal">
+          <div class="step-icon"><span data-icon="trending-up"></span></div>
+          <div class="step-no">Step 3</div>
+          <h3>Enquire &amp; grow</h3>
+          <p>Send one enquiry to multiple professionals, compare quotes, book, and review.</p>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        // Logo animation timeout
-        window.onload = function() {
-            setTimeout(() => {
-                const intro = document.getElementById('logo-intro');
-                intro.style.opacity = 0;
-                setTimeout(() => intro.remove(), 2200);
-            }, 2600);
-        };
-        
-        // Navbar scroll
-        window.addEventListener('scroll', () => {
-            document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 80);
-        });
-        
-        function toggleSearch() {
-            const modal = document.getElementById('search-modal');
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
-            if (modal.style.display === 'flex') {
-                setTimeout(() => document.getElementById('search-input').focus(), 300);
-            }
-        }
-        
-        function bookSiteVisit() {
-            alert("Thank you. AMS Daddy's team will contact you shortly to schedule an exclusive site visit.");
-        }
-        
-        // Keyboard support
-        document.addEventListener('keydown', e => {
-            if (e.key === "/" && document.getElementById('search-modal').style.display !== 'flex') {
-                e.preventDefault();
-                toggleSearch();
-            }
-            if (e.key === "Escape") {
-                document.getElementById('search-modal').style.display = 'none';
-            }
-        });
-        
-        console.log("%cTHE LEXRA — Ultra Luxury Digital Experience\nFounder: AMS Daddy\nAll previous features preserved.", "color:#d4af37;font-family:monospace");
-    </script>
+    <!-- TRUST -->
+    <section class="section container" id="trust">
+      <div class="panel glass-strong">
+        <div class="glow-blob" style="top:-5rem;right:-5rem;background:rgba(46,157,107,.15)"></div>
+        <div class="panel-grid" style="position:relative">
+          <div>
+            <h2>The FindWithLexRa Trust Score</h2>
+            <p>
+              Trust isn't bought — it's earned through verified identity, qualifications, genuine reviews,
+              response behaviour and completed interactions. Five levels of verification. Full transparency.
+            </p>
+            <ul class="level-list">
+              <li><span class="level-no">1</span><span>Basic account</span></li>
+              <li><span class="level-no">2</span><span>Identity verified</span></li>
+              <li><span class="level-no">3</span><span>Qualification verified</span></li>
+              <li><span class="level-no">4</span><span>Business verified</span></li>
+              <li><span class="level-no">5</span><span>Elite trust — verified activity</span></li>
+            </ul>
+          </div>
+          <div class="ring-wrap">
+            <div class="trust-ring">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="hsl(152 20% 16%)" stroke-width="8"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="url(#trustGrad)" stroke-width="8"
+                  stroke-linecap="round" stroke-dasharray="243 264"/>
+                <defs>
+                  <linearGradient id="trustGrad">
+                    <stop offset="0%" stop-color="hsl(152 55% 50%)"/>
+                    <stop offset="100%" stop-color="hsl(43 74% 56%)"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="trust-ring-center">
+                <span class="num text-gradient-emerald">92</span>
+                <span class="cap">Avg trust</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHARE -->
+    <section class="section container">
+      <div class="panel glass-strong share-panel">
+        <div class="glow-blob" style="bottom:-5rem;left:-5rem;background:rgba(227,179,74,.15)"></div>
+        <div class="inner">
+          <div class="share-icon"><span data-icon="share"></span></div>
+          <h2 class="section-title">Share FindWithLexRa</h2>
+          <p style="font-size:.875rem;color:var(--muted);margin-top:.75rem">
+            Know someone who needs the right professional? Send them FindWithLexRa — one message,
+            and they get AI-matched with verified experts near them.
+          </p>
+          <div class="share-actions">
+            <a class="btn btn-primary" id="whatsappShare" target="_blank" rel="noreferrer">
+              <span data-icon="whatsapp"></span> Share on WhatsApp
+            </a>
+            <button class="btn btn-ghost" data-share>
+              <span data-icon="share"></span> More share options
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
 </html>
